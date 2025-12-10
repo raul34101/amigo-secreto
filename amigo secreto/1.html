@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seleccionador de Apellidos</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; }
+  #resultado { font-size: 2em; margin: 20px; padding: 20px; border: 2px solid #333; background-color: #f0f0f0; border-radius: 10px; }
+  button { padding: 10px 20px; font-size: 1.2em; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; }
+  button:hover { background-color: #0056b3; }
+</style>
+</head>
+<body>
+
+<h1>¡Sorteo de Apellidos!</h1>
+<div id="resultado">Haz clic en el botón para empezar</div>
+<button id="sortearBtn">Sacar Apellido</button>
+<div id="listaOriginal" style="margin-top: 30px;">
+  <h2>Apellidos restantes:</h2>
+  <ul id="restantes"></ul>
+</div>
+
+<script>
+// 1. Lista inicial de apellidos
+let apellidos = ["García", "Paredes", "Bravo", "Brito", "Charro", "Chico", "Cruz", "Cuenca", "De la Cruz", "Yomara", 
+                 "Dereck", "Gonzalez", "Guandinango", "Guanotasig", "ISa", "Jimenez", "LAmiña", "Lema", "MAila", "Jose", 
+                 "RAul", "Olmedo", "PAucar", "Quinga", "Quizhpe", "Sangoquiza", "Suntaxi", "Surita", "Tenemaza", 
+                 "Tipan", "Vela"];
+
+const resultadoDiv = document.getElementById('resultado');
+const sortearBtn = document.getElementById('sortearBtn');
+const restantesUl = document.getElementById('restantes');
+
+// Función para actualizar la lista de restantes
+function actualizarListaRestantes() {
+    restantesUl.innerHTML = ''; // Limpia la lista actual
+    apellidos.forEach(apellido => {
+        const li = document.createElement('li');
+        li.textContent = apellido;
+        restantesUl.appendChild(li);
+    });
+}
+
+// 2. Función para sacar un apellido aleatorio
+function sacarApellido() {
+    if (apellidos.length === 0) {
+        resultadoDiv.textContent = "¡Se acabaron los apellidos!";
+        sortearBtn.disabled = true; // Deshabilita el botón
+        return;
+    }
+
+    // 3. Seleccionar un índice aleatorio
+    const indiceAleatorio = Math.floor(Math.random() * apellidos.length);
+    const apellidoSeleccionado = apellidos[indiceAleatorio];
+
+    // 4. Mostrar el apellido
+    resultadoDiv.textContent = apellidoSeleccionado;
+
+    // 5. Quitar el apellido de la lista original
+    apellidos.splice(indiceAleatorio, 1); // Elimina 1 elemento en ese índice
+
+    // 6. Actualizar la lista de pendientes
+    actualizarListaRestantes();
+}
+
+// 7. Evento del botón
+sortearBtn.addEventListener('click', sacarApellido);
+
+// Inicializar al cargar la página
+actualizarListaRestantes();
+</script>
+
+</body>
+</html>
